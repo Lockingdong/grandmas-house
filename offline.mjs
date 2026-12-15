@@ -18,6 +18,7 @@ const html = await readFile('index.html', 'utf8')
 const style = await readFile('style.css', 'utf8')
 const license = await readFile('node_modules/three/LICENSE', 'utf8')
 const page = html
+  .replace('</head>', '<meta name="robots" content="noindex" /></head>')
   .replace(/<script id="local-launch">[\s\S]*?<\/script>/, '')
   .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + style + '</style>')
   .replace(
