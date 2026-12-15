@@ -16,6 +16,22 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
+    <div id="loader" role="status" aria-live="polite" style="--load: 0">
+      <div class="bulb-wrap" aria-hidden="true">
+        <div class="bulb-glow"></div>
+        <svg class="bulb" viewBox="0 0 64 96" fill="none">
+          <line x1="32" y1="0" x2="32" y2="20" stroke="#a68b60" stroke-opacity=".45" stroke-width="1.2" />
+          <path d="M26 20h12v7a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-7Z" stroke="#c8ab7c" stroke-opacity=".65" stroke-width="1.2" />
+          <path d="M25 30c-9 5-13 15-11 25 2 9 9 16 18 16s16-7 18-16c2-10-2-20-11-25" stroke="#e8cfa2" stroke-opacity=".55" stroke-width="1.2" />
+          <path class="filament" d="M28 31v13l2 4 2-4 2 4 2-4V31" stroke="#ffd896" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="load-track"><i id="load-bar"></i></div>
+      <div class="load-meta">
+        <span id="load-text">正在點亮客廳的燈…</span>
+        <span id="load-pct">0%</span>
+      </div>
+    </div>
     <div id="shade"></div>
     <div id="hud" hidden>
       <div id="items"></div>

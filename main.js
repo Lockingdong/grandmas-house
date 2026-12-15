@@ -9,6 +9,7 @@ import {
   targets,
   walls,
   V,
+  trackLoading,
 } from './engine.js'
 import { build, moving as m } from './house.js'
 import { InputManager } from './input.js'
@@ -18,8 +19,26 @@ const walkSpeed = 1.39,
   runMultiplier = 1.8
 const $ = (s) => document.querySelector('#' + s),
   clamp = (n, min, max) => Math.max(min, Math.min(n, max))
+const loadStart = performance.now(),
+  minLoadMs = 800
+let loadTarget = 0.12,
+  loadShown = 0,
+  assetsReady = false,
+  loaderDone = false
+const loaderTracker = trackLoading(
+  (ratio) => {
+    loadTarget = Math.max(loadTarget, 0.15 + ratio * 0.85)
+  },
+  () => {
+    assetsReady = true
+    loadTarget = 1
+  },
+)
 build()
 bakeLights()
+loadTarget = Math.max(loadTarget, 0.2)
+loaderTracker.checkEmpty()
+setTimeout(() => loaderTracker.forceFinish(), 8000)
 let state = 'menu',
   stage = 0,
   t = 0,
@@ -371,8 +390,31 @@ for (let el of document.querySelectorAll('.guide'))
   el.textContent = input.touch
     ? '左手移動　右手滑動視角　按住「跑步」加速　點「提示」查看目標　／　建議橫向戴耳機遊玩'
     : 'WASD 移動　按住左 Shift 跑步　滑鼠環視　E 互動　F 照明　H 提示　Esc 暫停　／　請戴耳機'
-$('start').textContent = '進入老家'
-$('start').disabled = false
+function stepLoader(now, dt) {
+  if (loaderDone) return
+  const loader = $('loader')
+  if (!loader) {
+    loaderDone = true
+    $('start').textContent = '進入老家'
+    $('start').disabled = false
+    return
+  }
+  const elapsed = now - loadStart
+  const timeCap = clamp(elapsed / minLoadMs, 0.08, 1)
+  const cap = assetsReady ? timeCap : Math.min(loadTarget, 0.94)
+  loadShown += (cap - loadShown) * Math.min(1, dt * 11)
+  if (assetsReady && elapsed >= minLoadMs && loadShown > 0.985) loadShown = 1
+  loader.style.setProperty('--load', loadShown.toFixed(3))
+  $('load-pct').textContent = Math.round(loadShown * 100) + '%'
+  if (loadShown >= 1) {
+    loaderDone = true
+    $('load-text').textContent = '燈亮了'
+    $('start').textContent = '進入老家'
+    $('start').disabled = false
+    loader.classList.add('done')
+    setTimeout(() => (loader.hidden = true), 600)
+  }
+}
 function intersects(x, z, b, r = 0.207) {
   return Math.abs(x - b.x) < b.w * 0.5 + r && Math.abs(z - b.z) < b.d * 0.5 + r
 }
@@ -562,6 +604,7 @@ function frame(now) {
   requestAnimationFrame(frame)
   let delta = (now - last) / 1000
   last = now
+  stepLoader(now, Math.min(0.1, delta))
   if (state === 'menu') {
     p.set(-1.47, 1.48, 5.63)
     camera.rotation.set(

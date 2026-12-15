@@ -348,13 +348,163 @@ footer button {
   font: 14px/1.6 system-ui;
   margin-bottom: 3vh;
 }
+@media (max-width: 640px) {
+  .touch #prompt {
+    top: 57%;
+  }
+  .touch #toast {
+    top: auto;
+    bottom: calc(12% + 136px);
+    transform: translateX(-50%);
+    font-size: 15px;
+    padding: 0.28em 0.9em;
+  }
+}
 @media (max-width: 420px) {
   #items {
     font-size: 12px;
     letter-spacing: 0;
   }
 }
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    #18120c,
+    #080706 68%,
+    #040303
+  );
+  transition: opacity 0.55s ease;
+}
+#loader.done {
+  opacity: 0;
+  pointer-events: none;
+}
+.bulb-wrap {
+  position: relative;
+  width: 96px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bulb-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(calc(0.55 + var(--load) * 0.55));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffcf7a99 0%,
+    #d4883644 36%,
+    #7a431412 62%,
+    transparent 76%
+  );
+  opacity: calc(0.18 + var(--load) * 0.82);
+  animation: bulb-flicker 2.8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.bulb {
+  position: relative;
+  width: 58px;
+  height: 88px;
+  filter: drop-shadow(0 0 calc(4px + var(--load) * 14px) #ffbe5c88);
+}
+.bulb .filament {
+  opacity: calc(0.25 + var(--load) * 0.75);
+  animation: filament-warm 2.8s ease-in-out infinite;
+}
+#loader.done .bulb-glow,
+#loader.done .bulb .filament {
+  animation: none;
+  opacity: 1;
+}
+.load-track {
+  width: min(220px, 60vw);
+  height: 2px;
+  background: #f1e3c722;
+  border-radius: 1px;
+  overflow: hidden;
+}
+#load-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--load));
+  background: linear-gradient(90deg, #9a6c3a, #f5cd91);
+  box-shadow: 0 0 8px #f5cd9188;
+}
+.load-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: min(220px, 60vw);
+  font: 12px/1.6 system-ui;
+  letter-spacing: 0.18em;
+  color: #d8c2a0cc;
+}
+#load-pct {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #f1d6a7;
+}
+@keyframes bulb-flicker {
+  0%,
+  100% {
+    filter: brightness(0.92);
+  }
+  18% {
+    filter: brightness(1.08);
+  }
+  21% {
+    filter: brightness(0.76);
+  }
+  25% {
+    filter: brightness(1.05);
+  }
+  62% {
+    filter: brightness(0.95);
+  }
+  66% {
+    filter: brightness(1.12);
+  }
+}
+@keyframes filament-warm {
+  0%,
+  100% {
+    stroke-opacity: 0.78;
+  }
+  21% {
+    stroke-opacity: 0.48;
+  }
+  25%,
+  66% {
+    stroke-opacity: 1;
+  }
+}
 @media (max-height: 400px) {
+  #loader {
+    gap: 12px;
+  }
+  .bulb-wrap {
+    width: 72px;
+    height: 84px;
+  }
+  .bulb {
+    width: 46px;
+    height: 70px;
+  }
   #paused .panel p,
   #paused .guide,
   #collection {

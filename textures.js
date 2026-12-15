@@ -1,9 +1,28 @@
 import * as T from 'three'
 import props from './docs/references/props.png'
+import wallNormUrl from './assets/baked/pbr_wall_normal.webp'
+import wallRoughUrl from './assets/baked/pbr_wall_rough.webp'
+import stoneNormUrl from './assets/baked/pbr_stone_normal.webp'
+import stoneRoughUrl from './assets/baked/pbr_stone_rough.webp'
+import woodNormUrl from './assets/baked/pbr_wood_normal.webp'
+import woodRoughUrl from './assets/baked/pbr_wood_rough.webp'
+import tileNormUrl from './assets/baked/pbr_tile_normal.webp'
+import tileRoughUrl from './assets/baked/pbr_tile_rough.webp'
+import clothNormUrl from './assets/baked/pbr_cloth_normal.webp'
+import clothRoughUrl from './assets/baked/pbr_cloth_rough.webp'
+import glassNormUrl from './assets/baked/pbr_glass_normal.webp'
+import glassRoughUrl from './assets/baked/pbr_glass_rough.webp'
+import bakedAoUrl from './assets/baked/baked_ao.webp'
+import bakedLmPowerUrl from './assets/baked/baked_lm_power.webp'
+import bakedLmLivingUrl from './assets/baked/baked_lm_living.webp'
+
 export const art = props
 const R = Math.random,
   tau = Math.PI * 2
-export const maps = {}
+export const maps = {},
+  normalMaps = {},
+  roughMaps = {},
+  bakedMaps = {}
 function paint(name, fn, grain = 18, n = 512) {
   const c = document.createElement('canvas')
   c.width = c.height = n
@@ -27,6 +46,7 @@ function paint(name, fn, grain = 18, n = 512) {
   }
   g.putImageData(im, 0, 0)
   const t = (maps[name] = new T.CanvasTexture(c))
+  t.colorSpace = T.SRGBColorSpace
   t.wrapS = t.wrapT = T.RepeatWrapping
   t.anisotropy = 4
 }
@@ -263,8 +283,42 @@ export function textures() {
       }
     })
   }
-  const t = (maps.photo = new T.TextureLoader().load(props))
+  const loader = new T.TextureLoader()
+  const t = (maps.photo = loader.load(props))
+  t.colorSpace = T.SRGBColorSpace
   t.repeat.set(0.235, 0.275)
   t.offset.set(0.708, 0.685)
   paint('snow', (g, f) => f('#868686'), 255, 128)
+
+  const loadTile = (url) => {
+    const tex = loader.load(url)
+    tex.wrapS = tex.wrapT = T.RepeatWrapping
+    tex.anisotropy = 4
+    tex.colorSpace = T.NoColorSpace
+    return tex
+  }
+  const pbrPairs = {
+    wall: [wallNormUrl, wallRoughUrl],
+    stone: [stoneNormUrl, stoneRoughUrl],
+    wood: [woodNormUrl, woodRoughUrl],
+    tile: [tileNormUrl, tileRoughUrl],
+    cloth: [clothNormUrl, clothRoughUrl],
+    glass: [glassNormUrl, glassRoughUrl],
+  }
+  for (const [key, [nUrl, rUrl]] of Object.entries(pbrPairs)) {
+    normalMaps[key] = loadTile(nUrl)
+    roughMaps[key] = loadTile(rUrl)
+  }
+
+  const loadBake = (url, srgb = false) => {
+    const tex = loader.load(url)
+    tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping
+    tex.minFilter = T.LinearFilter
+    tex.magFilter = T.LinearFilter
+    tex.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace
+    return tex
+  }
+  bakedMaps.ao = loadBake(bakedAoUrl, false)
+  bakedMaps.lmPower = loadBake(bakedLmPowerUrl, true)
+  bakedMaps.lmLiving = loadBake(bakedLmLivingUrl, true)
 }

@@ -11,7 +11,10 @@
     "test:mobile": "node mobile.mjs",
     "preview": "vite preview",
     "test:launch": "node launch-test.mjs",
-    "test:hints": "node hint-test.mjs"
+    "test:hints": "node hint-test.mjs",
+    "blender:props": "blender --background --python blender/build_props.py",
+    "blender:bake": "blender --background --python blender/bake_house.py",
+    "blender:all": "npm run blender:props && npm run blender:bake"
   },
   "dependencies": {
     "three": "0.160.1"

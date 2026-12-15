@@ -10,7 +10,17 @@ import {
   bake,
   walls,
   scene,
+  loadProp,
+  makeTvScreenMaterial,
 } from './engine.js'
+import crtTvUrl from './assets/models/crt_tv.glb?url'
+import riceCookerUrl from './assets/models/rice_cooker.glb?url'
+import teapotUrl from './assets/models/teapot.glb?url'
+import rotaryPhoneUrl from './assets/models/rotary_phone.glb?url'
+import incenseBurnerUrl from './assets/models/incense_burner.glb?url'
+import offeringPlateUrl from './assets/models/offering_plate.glb?url'
+import musicBoxUrl from './assets/models/music_box.glb?url'
+import vintageFanUrl from './assets/models/vintage_fan.glb?url'
 const P = Math.PI,
   H = P / 2,
   br = '#c89555',
@@ -319,58 +329,28 @@ function living() {
   C(-4.14, 0.709, 3.52, 0.174, 0.026, br)
   cup(-4.21, 0.54, 3.87)
   cup(-4.12, 0.54, 3.24)
-  S(-4.14, 0.616, 4.14, 0.097, 0.089, 0.097, iv)
-  O(-4.241, 0.65, 4.14, 0.075, 0.015, iv)
-  C(-4.032, 0.655, 4.14, 0.022, 0.15, iv, 0.045, [0, 0, -0.9])
-  C(-4.14, 0.71, 4.14, 0.05, 0.026, br)
+  loadProp(teapotUrl, -4.14, 0.531, 4.14)
   target('tea', '摸摸茶壺', -4.14, 0.61, 4.11)
   cabinet(-4.15, 1.53, 1.96, 0.71, 0.682, true)
   B(-4.16, 0.72, 1.54, 1.79, 0.018, 0.7, '#fff', 'lace')
-  B(-4.24, 1.09, 1.56, 0.98, 0.73, 0.58, '#493b32', 'plain', 0.06)
-  B(-4.322, 1.09, 1.85, 0.758, 0.622, 0.091, black, 'plain', 0.045)
-  B(-4.322, 1.09, 1.896, 0.698, 0.55, 0.093, '#6d7979', 'snow', 0.046, [], 4)
-  for (let y of [1.28, 1.14])
-    C(-3.842, y, 1.883, 0.052, 0.05, metal, undefined, [H])
-  for (let i = 0; i < 10; i++)
-    B(-3.845, 0.82 + i * 0.022, 1.856, 0.107, 0.01, 0.012, black)
+  loadProp(crtTvUrl, -4.24, 0.728, 1.56, 0, scene, (root) => {
+    const scr = root.getObjectByName('TVScreen')
+    if (scr && scr.isMesh) scr.material = makeTvScreenMaterial()
+  })
   target('television', '查看電視', -4.24, 1.19, 1.94, 0.42)
   vase(-3.43, 0.73, 1.5)
   picture(-4.29, 2.136, 1.114, 1.46, 0.737)
   B(-3.222, 2.01, 1.111, 0.434, 0.628, 0.032, '#fff', 'cal')
   target('calendar', '翻看日曆', -3.222, 2.01, 1.13, 0.233)
-  // oscillating pedestal fan
+  // oscillating pedestal fan (Blender GLB)
   let x = -5.51,
     z = 1.83
   block(x, z, 0.57, 0.53)
-  B(x, 0.07, z, 0.46, 0.126, 0.49, '#b9ac8a', 'plain', 0.044)
-  for (let i = -2; i <= 2; i++)
-    B(x + i * 0.06, 0.139, z + 0.14, 0.041, 0.037, 0.078, i === -2 ? red : iv)
-  C(x, 0.632, z, 0.042, 1.06, metal, 0.057)
-  C(x, 1.173, z, 0.119, 0.325, green, 0.12, [H])
-  anim('fan', x, 1.173, z + 0.18, () => {
-    for (let i = 0; i < 4; i++) {
-      let a = i * H
-      S(
-        0.157 * Math.cos(a),
-        0.157 * Math.sin(a),
-        0,
-        0.154,
-        0.087,
-        0.019,
-        '#688779',
-        [0, 0.12, a + 0.42],
-      )
-    }
+  moving.fan = group(x, 1.173, z + 0.18)
+  loadProp(vintageFanUrl, x, 0, z, 0, scene, (root) => {
+    const blades = root.getObjectByName('FanBlades')
+    if (blades) moving.fan = blades
   })
-  for (let i = 0; i < 36; i++)
-    B(x, 1.173, z + 0.231, 0.006, 0.674, 0.006, metal, 'plain', 0, [
-      0,
-      0,
-      (i * P) / 36,
-    ])
-  for (let r of [0.09, 0.205, 0.315, 0.338])
-    O(x, 1.173, z + 0.235, r, 0.008, metal)
-  C(x, 1.173, z + 0.24, 0.075, 0.065, iv, 0.08, [H])
   target('fan', '查看電風扇', x, 1.17, z + 0.25)
   cabinet(-0.78, 1.527, 0.935, 1.886, 0.675, true)
   vase(-0.75, 1.89, 1.53, true)
@@ -421,13 +401,7 @@ function kitchen() {
   )
   target('tap', '轉緊水龍頭', -2, 1.19, -5.52)
   let x = -3.946
-  C(x, 1.117, -5.46, 0.229, 0.374, '#a1b469', 0.203)
-  C(x, 1.35, -5.46, 0.128, 0.092, metal, 0.244)
-  C(x, 1.408, -5.46, 0.058, 0.049, black)
-  B(x, 1.049, -5.236, 0.097, 0.127, 0.031, black)
-  B(x, 1.062, -5.209, 0.065, 0.033, 0.065, iv)
-  for (let a of [-1, 1])
-    B(x + a * 0.235, 1.203, -5.46, 0.116, 0.043, 0.078, black)
+  loadProp(riceCookerUrl, x, 0.907, -5.46)
   target('rice', '掀開電鍋', x, 1.19, -5.215)
   anim('book', -3.08, 0.929, -5.33, () => {
     B(0, 0, 0, 0.506, 0.048, 0.363, wood, 'wood', 0.02)
@@ -537,13 +511,8 @@ function bedroom() {
     W(0, 0.05, -0.261, 0.968, 0.244, 0.048)
     S(0, 0.039, -0.316, 0.049, 0.049, 0.049, br)
   })
-  anim('music', 4.52, 0.617, -1.987, () => {
-    W(0, 0, 0, 0.327, 0.129, 0.221, wood, 0.012)
-    B(0, 0.063, 0, 0.288, 0.011, 0.187, black)
-    C(0, 0.084, 0, 0.047, 0.195, br, 0.047, [0, 0, H])
-    W(0, 0.153, 0.107, 0.321, 0.18, 0.029, wood, 0.009, [0.221])
-    O(0.192, 0, 0, 0.039, 0.01, br)
-  })
+  moving.music = group(4.52, 0.617, -1.987)
+  loadProp(musicBoxUrl, 0, 0, 0, 0, moving.music)
   moving.music.visible = false
   block(4.52, -2.238, 0.962, 0.603, false)
   moving.drawerBlock = { x: 4.52, z: -2.236, w: 0.98, d: 0.596 }
@@ -589,27 +558,10 @@ function shrine() {
     B(x, 1.164 + h / 2, 1.559, 0.184, h * 0.909, 0.018, '#fff', 'tablet')
     C(x, 1.186 + h, 1.498, 0.044, 0.107, br, 0.13)
   }
-  S(4.09, 1.173, 1.923, 0.235, 0.143, 0.157, br)
-  O(4.09, 1.281, 1.923, 0.168, 0.017, br, [H])
-  for (let i = -2; i <= 2; i++)
-    C(4.09 + i * 0.026, 1.457, 1.926, 0.004, 0.412, red, 0.004, [
-      0,
-      0,
-      -i * 0.053,
-    ])
+  loadProp(incenseBurnerUrl, 4.09, 1.03, 1.923)
   target('incense', '向阿嬤上香', 4.09, 1.29, 1.99, 0.33, 2.5)
   table(4.09, 2.676, 1.702, 0.794, 0.72, true)
-  C(4.09, 0.764, 2.617, 0.246, 0.054, iv, 0.172)
-  for (let i = 0; i < 5; i++)
-    S(
-      4.09 + 0.14 * Math.sin(i * 1.257),
-      0.86,
-      2.617 + 0.14 * Math.cos(i * 1.257),
-      0.092,
-      0.087,
-      0.096,
-      '#ee811f',
-    )
+  loadProp(offeringPlateUrl, 4.09, 0.731, 2.617)
   table(4.09, 3.539, 0.61, 0.406, 0.346)
   anim('photo', 3.032, 1.238, 1.985, () => {
     W(0, 0, 0, 0.484, 0.42, 0.049)
@@ -631,38 +583,12 @@ export function build() {
 
 // Traces of the last summer here.
 function keepsakes() {
-  // Rotary telephone and the pair of slippers under the console
-  B(-0.673, 0.922, 4.95, 0.378, 0.135, 0.292, '#948260', 'plain', 0.033, [
-    -0.14,
-  ])
-  C(-0.673, 1.009, 4.904, 0.119, 0.017, br, 0.119, [-0.14])
-  for (let i = 0; i < 10; i++) {
-    const a = i * 0.628
-    C(
-      -0.673 + Math.sin(a) * 0.088,
-      1.02 + 0.012 * Math.cos(a),
-      4.904 + 0.088 * Math.cos(a),
-      0.015,
-      0.012,
-      dark,
-    )
-  }
-  B(-0.673, 1.094, 5.041, 0.401, 0.065, 0.067, black, 'plain', 0.031)
+  // Rotary telephone (Blender GLB) and the pair of slippers under the console
+  loadProp(rotaryPhoneUrl, -0.673, 0.858, 4.95)
   for (let s of [-1, 1]) {
-    S(-0.673 + 0.165 * s, 1.051, 5.041, 0.064, 0.06, 0.062, dark)
     S(-0.95 + s * 0.096, 0.018, 4.526, 0.076, 0.018, 0.148, red)
     S(-0.95 + s * 0.096, 0.061, 4.481, 0.074, 0.051, 0.073, '#995243')
   }
-  for (let i = 0; i < 26; i++)
-    O(
-      -0.477,
-      1.05 - i * 0.014,
-      4.998 - 0.126 * Math.sin(i * 0.14),
-      0.021,
-      0.006,
-      dark,
-      [H],
-    )
   target('phone', '拿起電話聽筒', -0.663, 1.04, 4.953, 0.174)
   target('shoes', '看看拖鞋', -0.959, 0.059, 4.525, 0.216)
   // Pencil marks on the passage wall

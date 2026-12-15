@@ -4,9 +4,10 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 const result = await build({
   configFile: false,
+  assetsInclude: ['**/*.glb'],
   build: {
     write: false,
-    assetsInlineLimit: 8 * 1024 * 1024,
+    assetsInlineLimit: 12 * 1024 * 1024,
     rollupOptions: { input: 'main.js', output: { inlineDynamicImports: true } },
   },
 })
