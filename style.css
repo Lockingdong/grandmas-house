@@ -365,3 +365,94 @@ footer button {
     padding: 0.2em 0.55em;
   }
 }
+
+.opening {
+  justify-content: center;
+  background: #100b057a;
+  padding: max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  font-size: clamp(15px,2vh,18px);
+  line-height: 1.65;
+  letter-spacing: .06em;
+}
+.opening > div {
+  width: min(100%, 36em);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 70px #000b;
+  padding: 0 clamp(12px,3vw,28px);
+}
+.phone {
+  border: 1px solid #a48a625c;
+  border-radius: 24px;
+  background: #15130ff5;
+  color: #ffdfaa;
+}
+.opening .bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: .35em 0;
+}
+.opening h2, .opening h3 {
+  font-size:1.25em;
+  margin:0;
+  letter-spacing:.16em;
+}
+.opening button {
+  min-height:44px;
+  padding:0 .7em;
+  border-radius:5px;
+}
+.opening button:hover {background:#98826040}
+.opening .pages {
+  padding: .85em .4em;
+  overflow-y:auto;
+  border-block:1px solid #99836266;
+  scrollbar-width:thin;
+}
+.opening .pages, .opening .pages * {touch-action:pan-y}
+.phone p {
+  width:fit-content;
+  background:#393125;
+  margin-bottom:.55em;
+  padding:.38em .8em;
+  border-radius:3px 14px 14px 14px;
+}
+.phone p:last-child {margin:0;color:#ffc57e}
+@media (prefers-reduced-motion:no-preference) {
+  #story:not(.revealed) p {animation:arrival .45s both}
+}
+@keyframes arrival {from {opacity:0; transform:translateY(5px)}}
+.revealed small {visibility:hidden}
+@media (prefers-reduced-motion:reduce) {.phone small {visibility:hidden}}
+.paper {
+  color:#412b1a;
+  background:radial-gradient(ellipse,#f7eacb,#ddc49a);
+  border:4px double #977348;
+}
+.paper h3 {font-size:1.06em;color:#853d26}
+.paper ul {margin:.25em 0 0;padding-left:1.3em}
+#controls {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr));
+  gap:.55em 1.6em;
+  margin:1em 0;
+}
+#controls div {display:flex;justify-content:space-between;align-items:center}
+#controls kbd {
+  font: 600 .92em/1.65 system-ui;
+  border:1px solid #876c4f;
+  border-bottom-width:3px;
+  padding:0 .55em;
+  border-radius:5px;
+  background:#fff4da;
+}
+#explore {background:#713a24;color:#ffedca}
+#next {background:#ebcb96;color:#352415}
+#paused .panel {max-height:94%;overflow-y:auto;touch-action:pan-y}
+#paused .panel * {touch-action:pan-y}
+@media(max-width:490px){
+  #paused .main {display:block}
+  #paused .sub {margin:8px 12px 0 0;min-height:42px}
+}

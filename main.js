@@ -49,7 +49,7 @@ function setState(value) {
   input.clear()
   runBlend = effort = 0
   breathe(0)
-  for (let id of ['menu', 'paused', 'read', 'end', 'hud'])
+  for (let id of ['menu', 'story', 'manual', 'paused', 'read', 'end', 'hud'])
     $(id).hidden = value !== (id === 'hud' ? 'play' : id)
   if (['paused', 'end'].includes(value)) document.exitPointerLock?.()
 }
@@ -273,6 +273,14 @@ function pause() {
         : hints[stage]
 }
 function action(key) {
+  if (key === 'Enter' && ['menu', 'story', 'manual', 'paused'].includes(state)
+    && document.activeElement instanceof HTMLButtonElement) {
+    document.activeElement.click()
+    return
+  }
+  if (state === 'manual' && key === 'Escape') return previousPage()
+  if (state === 'story' && key === 'Enter') return revealStory()
+
   if (state === 'read') {
     if (['KeyE', 'Enter', 'Escape'].includes(key)) dismiss()
     return
@@ -308,7 +316,47 @@ function resume() {
   setState('play')
   input.capture()
 }
+for (const [label, desktop, mobile] of [
+  ['移動', 'WASD', '左側搖桿'],
+  ['環視', '滑鼠', '右側滑動'],
+  ['跑步', '按住左 Shift', '按住跑步'],
+  ['查看／拿取', 'E', '互動'],
+  ['手電筒', 'F', '照明'],
+  ['查看提示', 'H', '提示'],
+  ['暫停', 'Esc', 'Ⅱ'],
+]) {
+  const row = document.createElement('div')
+  const key = document.createElement('kbd')
+  key.textContent = input.touch ? mobile : desktop
+  row.append(label, key)
+  $('controls').append(row)
+}
+const messages = $('story').querySelectorAll('p')
+messages.forEach((el, i) => el.style.animationDelay = i * 0.85 + 's')
+function revealStory() {
+  $('story').classList.add('revealed')
+}
+messages[messages.length - 1].onanimationend = revealStory
+$('story').onclick = revealStory
 $('start').onclick = () => {
+  setState('story')
+  startAudio()
+  effect('message')
+}
+let reviewing = false
+function openGuide() {
+  reviewing = state === 'paused'
+  $('skipGuide').hidden = $('explore').hidden = reviewing
+  $('previous').textContent = reviewing ? '‹ 返回暫停選單' : '‹ 上一步'
+  setState('manual')
+  $('manual').querySelector('.pages').scrollTop = 0
+}
+function previousPage() {
+  setState(reviewing ? 'paused' : 'story')
+}
+$('previous').onclick = previousPage
+$('next').onclick = $('review').onclick = openGuide
+$('skipStory').onclick = $('skipGuide').onclick = $('explore').onclick = () => {
   p.set(-3.05, 1.56, 5.444)
   yaw = 0.258
   pitch = -0.11
@@ -505,6 +553,7 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight)
   camera.aspect = innerWidth / innerHeight
   camera.updateProjectionMatrix()
+  if (state === 'story' || state === 'manual') render(0, 0)
 }
 addEventListener('resize', resize)
 resize()

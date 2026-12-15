@@ -10,6 +10,7 @@ try {
   page.on('pageerror', (err) => errors.push(err))
   await page.goto('http://localhost:5173/')
   await page.click('#start')
+  await page.click('#skipStory')
   const state = () => page.evaluate(() => inspectHouse())
   const key = page.keyboard
   await page.waitForFunction(() => inspectHouse().time > 0.1)

@@ -45,6 +45,12 @@ try {
   })
   await page.goto(new URL('./dist/阿嬤的老家.html', import.meta.url).href)
   await page.click('#start')
+  await page.evaluate(() => window.skip(200))
+  await page.click('#skipStory')
+  await page.waitForFunction(
+    (line) => document.querySelector('#hint').textContent === line,
+    hints[0],
+  )
   const advance = (seconds) =>
     page.evaluate(async (seconds) => {
       window.skip(seconds)

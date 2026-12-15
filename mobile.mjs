@@ -13,6 +13,13 @@ try {
   page.on('pageerror', console.error)
   await page.goto('http://localhost:5173/')
   await page.tap('#start')
+  await page.tap('#next')
+  assert.match(await page.innerText('#controls'), /左側搖桿/)
+  await page.setViewportSize({width:390,height:844})
+  await page.tap('#previous')
+  await page.tap('#next')
+  await page.setViewportSize({width:844,height:390})
+  await page.tap('#explore')
   await page.waitForSelector('#stick')
   await page.waitForFunction(
     () => document.querySelector('#hint').style.opacity === '1',
@@ -69,6 +76,7 @@ try {
   })
   await offline.goto(new URL('./dist/阿嬤的老家.html', import.meta.url).href)
   await offline.click('#start', { timeout: 10000 })
+  await offline.click('#skipStory')
   await offline.waitForSelector('#hud')
   await offline.waitForTimeout(900)
   await offline.screenshot({ path: '/tmp/gh-offline.jpg' })

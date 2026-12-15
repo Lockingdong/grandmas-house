@@ -33,6 +33,7 @@ try {
     page.screenshot({ path: '/tmp/gh-' + name + '.jpg', quality: 91 })
   await snap('menu')
   await page.click('#start', { timeout: 4000 })
+  await page.click('#skipStory')
   await page.waitForTimeout(600)
   await snap('start')
   await page.keyboard.press('Escape')

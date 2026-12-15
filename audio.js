@@ -105,7 +105,10 @@ function sound(
 export function effect(id, p) {
   let hit = (f, v, l, d = 0, type = 'sine', end = 0) =>
     sound(f, v, l, p, type, d, end)
-  if (id === 'step') {
+  if (id === 'message') {
+    hit(660, 0.042, 0.28)
+    hit(880, 0.032, 0.48, 0.12)
+  } else if (id === 'step') {
     hit(119, 0.072, 0.237, 0, 'sine', 46)
     hit(620, 0.103, 0.191, 0.03, 'noise')
   } else if (id === 'tv') {

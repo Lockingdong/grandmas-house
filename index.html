@@ -43,6 +43,40 @@
         <div class="guide"></div>
       </div>
     </section>
+    <section id="story" class="opening" hidden>
+      <div class="phone">
+        <div class="bar"><h2>媽媽</h2><button id="skipStory">跳過</button></div>
+        <div class="pages" tabindex="0">
+          <p>明天早上九點，仲介就要來拿鑰匙了。</p>
+          <p>媽今天整理到一半，實在是捨不得再整理下去了。</p>
+          <p>你今晚有空的話，幫媽回阿嬤家一趟好不好？</p>
+          <p>有三樣東西，媽想留下來。<br />我把它們寫在門口的便條上了。</p>
+          <p>……</p>
+          <p>對了，客廳的燈最近有點怪怪的，手電筒我放在門邊。</p>
+          <p>拿完就早點回來。</p>
+          <p><strong>如果聽到什麼聲音……就當作是老房子的聲音吧。</strong></p>
+        </div>
+        <div class="bar"><small>輕觸顯示全文</small><button id="next">下一步 ›</button></div>
+      </div>
+    </section>
+    <section id="manual" class="opening" hidden>
+      <div class="paper">
+        <div class="bar"><h2>遊戲指南</h2><button id="skipGuide">跳過</button></div>
+        <div class="pages" tabindex="0">
+          <h3>今晚的任務</h3>
+          <p>找到媽媽留下的便條，帶走三件珍貴的紀念品，最後鎖好老家的大門。</p>
+          <div id="controls"></div>
+          <h3>探索小提醒</h3>
+          <ul>
+            <li>靠近物品並將視線對準它，即可互動。</li>
+            <li>有些東西藏在低處，記得低頭看看。</li>
+            <li>仔細聆聽屋內的聲音，留意周遭的變化。</li>
+            <li>建議佩戴耳機，遊戲含短暫閃光與突發音效。</li>
+          </ul>
+        </div>
+        <div class="bar"><button id="previous">‹ 上一步</button><button id="explore">開始探索</button></div>
+      </div>
+    </section>
     <section id="paused" hidden>
       <div class="panel">
         <div class="eyebrow">阿嬤的老家</div>
@@ -50,7 +84,7 @@
         <p id="objective"></p>
         <div id="collection"></div>
         <button class="main" id="resume">繼續探索</button
-        ><button class="sub" id="restart">重新開始</button>
+        ><button class="sub" id="review">遊戲指南</button><button class="sub" id="restart">重新開始</button>
         <div class="guide"></div>
       </div>
     </section>
