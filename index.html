@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>阿嬤的老家 · Grandma’s House</title>
+    <script id="local-launch">
+      if (location.protocol === 'file:') {
+        location.replace('./dist/阿嬤的老家.html')
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="shade"></div>
+    <div id="hud" hidden>
+      <div id="items"></div>
+      <div id="dot"></div>
+      <div id="prompt"></div>
+      <div id="hint" role="status"></div>
+      <div id="toast"></div>
+      <div id="mobile">
+        <button id="help">提示</button>
+        <button id="pause">Ⅱ</button>
+        <div id="stick"><i></i></div>
+        <button id="run" aria-label="按住跑步" aria-pressed="false">
+          跑步
+        </button>
+        <button id="use">互動</button><button id="flash">照明</button>
+      </div>
+    </div>
+    <section id="menu">
+      <div class="panel">
+        <div class="eyebrow">臺灣　・　交屋前夜</div>
+        <h1>阿嬤的老家<span>念</span></h1>
+        <div class="english">GRANDMA’S HOUSE</div>
+        <p id="intro">明天就要交屋了。<br />趁今晚，回去拿阿嬤留下的東西。</p>
+        <button class="main" id="start" disabled>正在開門…</button>
+        <div class="guide"></div>
+      </div>
+    </section>
+    <section id="paused" hidden>
+      <div class="panel">
+        <div class="eyebrow">阿嬤的老家</div>
+        <h2>暫停</h2>
+        <p id="objective"></p>
+        <div id="collection"></div>
+        <button class="main" id="resume">繼續探索</button
+        ><button class="sub" id="restart">重新開始</button>
+        <div class="guide"></div>
+      </div>
+    </section>
+    <section id="read" hidden>
+      <article>
+        <div id="illustration" hidden></div>
+        <h2></h2>
+        <p></p>
+        <button class="main" id="dismiss">關閉</button>
+      </article>
+    </section>
+    <section id="end" hidden>
+      <div>
+        <p>小時候，我總覺得阿嬤家太暗。</p>
+        <p>長大後才發現，以前害怕的那些地方，都有阿嬤在。</p>
+        <p>今天，真的只剩下我一個人了。</p>
+        <footer>
+          <h1>阿嬤的老家</h1>
+          <div class="english">GRANDMA’S HOUSE</div>
+          <button class="main" id="again">再回去一次</button>
+        </footer>
+      </div>
+    </section>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
