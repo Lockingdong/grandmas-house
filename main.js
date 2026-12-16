@@ -14,7 +14,14 @@ import {
 import { build, moving as m } from './house.js'
 import { InputManager } from './input.js'
 import { art } from './textures.js'
-import { startAudio, pauseAudio, effect, listen, breathe } from './audio.js'
+import {
+  startAudio,
+  pauseAudio,
+  effect,
+  listen,
+  breathe,
+  setTvLoop,
+} from './audio.js'
 const walkSpeed = 1.39,
   runMultiplier = 1.8
 const $ = (s) => document.querySelector('#' + s),
@@ -54,7 +61,7 @@ let state = 'menu',
   drawer = 0,
   opened = 0,
   blackout = false,
-  tv = -10,
+  tvOn = false,
   scare = -10,
   photoTime = 0,
   closing = 0,
@@ -175,6 +182,16 @@ function interact(id) {
     if (id === 'dishes') effect('click')
     if (id === 'clock' && stage >= 7)
       read('掛鐘', '秒針不動了。\n靠近一聽，裡頭什麼聲音也沒有。')
+    else if (id === 'television' && tvOn)
+      read(
+        '映像管電視',
+        '天線早就被阿爸拆掉了，螢幕卻亮著雪花。\n按了幾下電源鍵，一點反應也沒有。',
+      )
+    else if (id === 'television' && blackout)
+      read(
+        '映像管電視',
+        '螢幕暗了下來，玻璃還留著一點餘溫。\n旋鈕依然停在第四台。',
+      )
     else read(...memories[id])
     return
   }
@@ -199,8 +216,9 @@ function interact(id) {
         null,
         () => {
           advance(5)
-          tv = t
+          tvOn = true
           event('tv', [-4.2, 1.12, 1.94])
+          setTvLoop(true, [-4.2, 1.12, 1.94])
           toast('……電視怎麼開了？')
         },
       )
@@ -250,6 +268,8 @@ function interact(id) {
           toast('掛鐘的聲音停了。', 2)
           delay(2.15, () => {
             blackout = true
+            tvOn = false
+            setTvLoop(false)
             torch = false
             event('black', [0, 2, 0])
             toast(
@@ -545,7 +565,10 @@ function update(dt) {
     : stage === 7 && t - photoTime > 1.65
       ? 0.5 + 0.5 * Math.sin(t * 66)
       : 1
-  U.tv.value = t - tv < 3.24 ? Math.random() * 0.7 + 0.27 : 0
+  U.tv.value = tvOn
+    ? (0.34 + 0.025 * Math.sin(t * 17) + 0.015 * Math.sin(t * 43)) *
+      U.power.value
+    : 0
   U.figure.value = m.shadowTime
     ? Math.max(0, Math.sin(Math.min(Math.PI, (t - m.shadowTime) * 0.7)))
     : 0

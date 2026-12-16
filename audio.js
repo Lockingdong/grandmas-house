@@ -1,5 +1,5 @@
 // All sound sources are synthesized locally. Coordinates are in metres.
-let ac, master, noise, wind, breath
+let ac, master, noise, wind, breath, tvLoop
 export function startAudio() {
   if (ac) {
     ac.resume()
@@ -100,7 +100,26 @@ function sound(
     g.gain.exponentialRampToValueAtTime(0.00001, t + len)
     src.stop(t + len + 0.02)
   }
-  return { filter, pan, g }
+  return { filter, pan, g, src }
+}
+export function setTvLoop(on, pos) {
+  if (!ac) return
+  if (on) {
+    if (tvLoop) return
+    tvLoop = [
+      sound(3400, 0.026, 1, pos, 'noise', 1.6, 0, true),
+      sound(109, 0.014, 1, pos, 'sine', 1.6, 0, true),
+    ]
+  } else if (tvLoop) {
+    const now = ac.currentTime
+    for (const { g, src } of tvLoop) {
+      g.gain.cancelScheduledValues(now)
+      g.gain.setValueAtTime(Math.max(0.00001, g.gain.value), now)
+      g.gain.exponentialRampToValueAtTime(0.00001, now + 0.08)
+      src.stop(now + 0.1)
+    }
+    tvLoop = null
+  }
 }
 export function effect(id, p) {
   let hit = (f, v, l, d = 0, type = 'sine', end = 0) =>
