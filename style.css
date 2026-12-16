@@ -271,6 +271,44 @@ footer {
 footer button {
   margin-top: 4vh;
 }
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 2.4vh;
+}
+#paused .socials {
+  justify-content: flex-start;
+  margin-top: 2.2vh;
+}
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #dcb990cc;
+  background: #caa46812;
+  border: 1px solid #c2a77c73;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.socials a:hover,
+.socials a:focus-visible {
+  color: #f4dfbd;
+  background: #bc986042;
+  border-color: #daad73cc;
+  box-shadow: 0 0 14px #daad7338;
+  outline: none;
+}
+.socials svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
 @keyframes show {
   from {
     opacity: 0;
@@ -303,6 +341,17 @@ footer button {
   #toast {
     font-size: 14px;
     max-width: 55vw;
+  }
+  .socials {
+    margin-top: 1.8vh;
+  }
+  .socials a {
+    width: 36px;
+    height: 36px;
+  }
+  .socials svg {
+    width: 16px;
+    height: 16px;
   }
 }
 #hint {
