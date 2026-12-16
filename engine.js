@@ -223,8 +223,6 @@ function mesh(geo, x, y, z, color, map = 'plain', rot = [], fx = 0, scale = 0) {
     rgb = new T.Color(color)
   for (let i = 0; i < a.position.count; i++) {
     rgb.toArray(arr, i * 3)
-    if (map === 'photo')
-      a.uv.setXY(i, 0.708 + a.uv.getX(i) * 0.235, 0.685 + a.uv.getY(i) * 0.275)
     if (scale) {
       let X = a.position.getX(i),
         Y = a.position.getY(i),

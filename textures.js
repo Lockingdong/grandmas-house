@@ -286,8 +286,9 @@ export function textures() {
   const loader = new T.TextureLoader()
   const t = (maps.photo = loader.load(props))
   t.colorSpace = T.SRGBColorSpace
-  t.repeat.set(0.235, 0.275)
-  t.offset.set(0.708, 0.685)
+  t.anisotropy = 4
+  t.repeat.set(0.2331, 0.251)
+  t.offset.set(0.7077, 0.6631)
   paint('snow', (g, f) => f('#868686'), 255, 128)
 
   const loadTile = (url) => {
