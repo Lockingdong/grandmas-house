@@ -177,6 +177,7 @@ article p {
   border-radius: 50%;
   background: #fff9dc;
   box-shadow: 0 0 5px #000;
+  opacity: 0.45;
 }
 #prompt,
 #toast {
